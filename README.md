@@ -1,12 +1,8 @@
-# Sistem IGD Sederhana (Python OOP) - Progres Minggu 14
+# Sistem IGD Sederhana (Python OOP) - Progres Minggu 12
 
-**Integrasi: RumahSakit + penyimpanan JSON (Anggota 4)**
+**Modul Data Pasien (Anggota 1)**
 
-- `PenyimpananJSON` dan `RumahSakit` menggabungkan semua class
-- Menu teks `main_cli.py` untuk uji alur lengkap tanpa tampilan web
+- Class `Pasien` (atribut private + validasi), `PasienAnak`, `PasienDewasa`
+- `ManajerPasien`: registrasi, cari, ubah, cegah data ganda
+- Konsep: class & object, encapsulation, inheritance, polymorphism
 
-## Cara menjalankan
-```bash
-python tes_minggu14.py
-python main_cli.py
-```
