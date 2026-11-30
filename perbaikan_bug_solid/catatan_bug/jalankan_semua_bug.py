@@ -1,7 +1,7 @@
 import glob, os, subprocess, sys
 
 ini = os.path.dirname(os.path.abspath(__file__))
-sebelum = os.path.abspath(os.path.join(ini, "..", "..", "minggu16"))
+sebelum = os.path.abspath(os.path.join(ini, "..", ".."))
 sesudah = os.path.abspath(os.path.join(ini, ".."))
 
 
