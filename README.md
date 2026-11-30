@@ -6,7 +6,6 @@ Python + Flask (tampilan) + JSON (penyimpanan data).
 ## Isi folder
 | File | Keterangan |
 |---|---|
-| `igd_full.py` | Versi LENGKAP dalam 1 file (gabungan semua modul), langsung jalan |
 | `main_cli.py` | Menu teks tanpa Flask |
 | `demo_*.py`, `tes_*.py` | Skrip uji tiap tahap |
 | `anggota1_pasien.py` | Anggota 1 - Pasien, PasienAnak, PasienDewasa, ManajerPasien |
@@ -17,9 +16,6 @@ Python + Flask (tampilan) + JSON (penyimpanan data).
 ## Cara menjalankan
 ```bash
 pip install -r requirements.txt
-
-# Versi 1 file
-python igd_full.py          # buka http://127.0.0.1:5000
 
 # Versi dibagi per modul
 python anggota4_sistem.py   # buka http://127.0.0.1:5000
