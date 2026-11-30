@@ -1,53 +1,45 @@
-# Sistem IGD Sederhana (Python OOP)
+# Sistem Informasi Pelayanan IGD Sederhana (Python OOP)
 
-## Progres Minggu 12
+Proyek akhir mata kuliah Pemrograman Berorientasi Objek.
+Python + Flask (tampilan) + JSON (penyimpanan data).
 
-**Manajemen Data Pasien (Anggota 1)**
+## Isi folder
+| File | Keterangan |
+|---|---|
+| `igd_full.py` | Versi LENGKAP dalam 1 file (gabungan semua modul), langsung jalan |
+| `main_cli.py` | Menu teks tanpa Flask |
+| `demo_*.py`, `tes_*.py` | Skrip uji tiap tahap |
+| `anggota1_pasien.py` | Anggota 1 - Pasien, PasienAnak, PasienDewasa, ManajerPasien |
+| `anggota2_kunjungan_antrean.py` | Anggota 2 - Kunjungan, Antrean |
+| `anggota3_tindakan_biaya.py` | Anggota 3 - Tindakan, LayananPemeriksaan |
+| `anggota4_sistem.py` | Anggota 4 - RumahSakit, PenyimpananJSON, Flask, integrasi |
 
-- Pengelolaan data pasien.
-- Class dan objek Pasien.
-- Pengelolaan identitas pasien.
-
-## Progres Minggu 13
-
-**Kunjungan, Antrean, Tindakan & Biaya (Anggota 2 & 3)**
-
-- `Kunjungan`: status private dan relasi ke Pasien serta Tindakan.
-- `Antrean`: pengelolaan antrean berdasarkan prioritas.
-- `Tindakan`: pengelolaan biaya tindakan.
-- `LayananPemeriksaan`: katalog tindakan, perhitungan total biaya, dan penyelesaian kunjungan.
-
-## Progres Minggu 14
-
-**Integrasi: RumahSakit + Penyimpanan JSON (Anggota 4)**
-
-- `PenyimpananJSON` untuk menyimpan dan membaca data dalam format JSON.
-- `RumahSakit` menggabungkan seluruh modul sistem IGD.
-- `main_cli.py` menyediakan menu teks untuk registrasi, antrean, tindakan, dan laporan.
-- `tes_minggu14.py` untuk pengujian integrasi dan persistensi JSON.
-
-## Cara Menjalankan
-
-Menjalankan demo Minggu 12:
-
+## Cara menjalankan
 ```bash
-python demo_minggu12.py
+pip install -r requirements.txt
+
+# Versi 1 file
+python igd_full.py          # buka http://127.0.0.1:5000
+
+# Versi dibagi per modul
+python anggota4_sistem.py   # buka http://127.0.0.1:5000
 ```
 
-Menjalankan demo Minggu 13:
+## Konsep OOP
+| Konsep | Lokasi |
+|---|---|
+| Class & Object | `Pasien`, `Kunjungan`, `Tindakan`, `Antrean`, `RumahSakit` |
+| Encapsulation | atribut private `__nama`, `__umur`, `__biaya`, `__status` + property/setter validasi |
+| Inheritance | `PasienAnak`, `PasienDewasa` mewarisi `Pasien` |
+| Polymorphism | `tampilkan_kategori()` berbeda di tiap class turunan |
+| Relasi antarobjek | Kunjungan memiliki Pasien & Tindakan; Antrean mengelola Kunjungan; RumahSakit mengelola semuanya |
 
-```bash
-python demo_minggu13.py
-```
+## Alur demo
+1. Data Pasien -> daftarkan "Andi" (otomatis `RM-0001`)
+2. Pendaftaran IGD -> pilih pasien, isi keluhan & prioritas
+3. Antrean IGD -> klik "Panggil Berikutnya" (prioritas terdekat dulu)
+4. Pemeriksaan -> catat tindakan (biaya terhitung otomatis)
+5. Isi diagnosis -> Selesaikan Kunjungan
+6. Riwayat -> lihat total biaya
 
-Menjalankan pengujian Minggu 14:
-
-```bash
-python tes_minggu14.py
-```
-
-Menjalankan aplikasi CLI:
-
-```bash
-python main_cli.py
-```
+Catatan: prioritas & biaya hanyalah simulasi pembelajaran.
