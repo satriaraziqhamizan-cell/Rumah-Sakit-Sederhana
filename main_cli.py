@@ -1,4 +1,3 @@
-"""Menu teks (tanpa Flask) untuk menjalankan sistem IGD - minggu 14."""
 from anggota4_sistem import RumahSakit
 from anggota2_kunjungan_antrean import PRIORITAS
 

@@ -1,21 +1,3 @@
-"""
-=====================================================================
-MODUL ANGGOTA 2 - KUNJUNGAN DAN ANTREAN IGD
-=====================================================================
-Tanggung jawab:
-  - Class Kunjungan: keluhan, prioritas, status, tindakan yang diterima
-  - Class Antrean : nomor antrean, urutan berdasarkan prioritas,
-                    memanggil pasien berikutnya
-
-Konsep OOP di modul ini:
-  - Relasi antarobjek : Kunjungan MEMILIKI 1 Pasien (Anggota 1)
-                        Kunjungan MEMILIKI banyak Tindakan (Anggota 3)
-                        Antrean MENGELOLA banyak Kunjungan
-  - Encapsulation     : status bersifat private; hanya berubah lewat
-                        method panggil() dan selesaikan()
-
-Catatan: prioritas hanya SIMULASI pembelajaran, bukan penilaian medis asli.
-"""
 from datetime import datetime
 
 from anggota3_tindakan_biaya import Tindakan
@@ -45,30 +27,30 @@ class Kunjungan:
             raise ValueError("Prioritas harus 1 (Merah), 2 (Kuning), atau 3 (Hijau).")
 
         self.id = id_kunjungan
-        self.pasien = pasien                       # objek Pasien
+        self.pasien = pasien                       
         self.keluhan = keluhan
         self.prioritas = prioritas
         self.nomor_antrean = nomor_antrean
         self.waktu_daftar = waktu_daftar or datetime.now().strftime("%Y-%m-%d %H:%M")
-        self.__status = Kunjungan.MENUNGGU          # private
-        self.__tindakan = []                        # list objek Tindakan
+        self.__status = Kunjungan.MENUNGGU          
+        self.__tindakan = []                        
         self.diagnosis = ""
         self.total_biaya = 0
 
-    # ---------- Encapsulation ----------
+    
     @property
     def status(self):
         return self.__status
 
     @property
     def tindakan(self):
-        return list(self.__tindakan)               # salinan: list asli aman
+        return list(self.__tindakan)               
 
     @property
     def label_prioritas(self):
         return PRIORITAS[self.prioritas]
 
-    # ---------- Method perubahan status ----------
+    
     def panggil(self):
         if self.__status != Kunjungan.MENUNGGU:
             raise ValueError("Hanya pasien berstatus MENUNGGU yang bisa dipanggil.")
@@ -90,7 +72,7 @@ class Kunjungan:
         return (f"{self.id} | Antrean #{self.nomor_antrean} | {self.pasien.nama} | "
                 f"{self.label_prioritas} | {self.status}")
 
-    # ---------- Penyimpanan ----------
+    
     def to_dict(self):
         return {
             "id": self.id, "no_rm": self.pasien.no_rm, "keluhan": self.keluhan,
@@ -112,10 +94,9 @@ class Kunjungan:
 
 
 class Antrean:
-    """Mengatur urutan pasien: prioritas lebih gawat dulu, lalu urutan datang."""
 
     def __init__(self):
-        self.daftar_kunjungan = []                 # semua kunjungan (list)
+        self.daftar_kunjungan = []                 
 
     def buat_id(self):
         return f"KJ-{len(self.daftar_kunjungan) + 1:04d}"
@@ -124,7 +105,6 @@ class Antrean:
         return max((k.nomor_antrean for k in self.daftar_kunjungan), default=0) + 1
 
     def buat_kunjungan(self, pasien, keluhan, prioritas):
-        """Membuat objek Kunjungan baru lalu memasukkannya ke antrean."""
         for k in self.daftar_kunjungan:
             if k.pasien.no_rm == pasien.no_rm and k.status != Kunjungan.SELESAI:
                 raise ValueError("Pasien ini masih punya kunjungan aktif.")
@@ -137,7 +117,6 @@ class Antrean:
         self.daftar_kunjungan.append(kunjungan)
 
     def tampilkan_antrean(self):
-        """Kunjungan MENUNGGU, urut prioritas lalu nomor antrean."""
         menunggu = [k for k in self.daftar_kunjungan if k.status == Kunjungan.MENUNGGU]
         return sorted(menunggu, key=lambda k: (k.prioritas, k.nomor_antrean))
 
