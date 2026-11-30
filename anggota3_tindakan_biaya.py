@@ -1,29 +1,12 @@
-"""
-=====================================================================
-MODUL ANGGOTA 3 - PEMERIKSAAN, TINDAKAN, DAN BIAYA
-=====================================================================
-Tanggung jawab:
-  - Class Tindakan (nama, keterangan, biaya)
-  - Class LayananPemeriksaan: katalog tindakan, mencatat tindakan ke
-    kunjungan, menghitung total biaya, menyelesaikan kunjungan
-
-Konsep OOP di modul ini:
-  - Class & Object : Tindakan "Pemasangan Infus" = 1 objek
-  - Encapsulation  : biaya bersifat private, divalidasi di setter
-  - Interaksi objek: LayananPemeriksaan memakai objek Kunjungan (Anggota 2)
-
-Catatan: biaya hanya simulasi, TIDAK ada pembayaran online.
-"""
 
 
 class Tindakan:
-    """Satu tindakan medis beserta biayanya."""
 
     def __init__(self, nama_tindakan, biaya, keterangan=""):
         self.nama_tindakan = str(nama_tindakan).strip()
         self.keterangan = str(keterangan).strip()
         self.__biaya = 0
-        self.biaya = biaya                 # lewat setter -> tervalidasi
+        self.biaya = biaya                 
         if not self.nama_tindakan:
             raise ValueError("Nama tindakan tidak boleh kosong.")
 
@@ -53,7 +36,7 @@ class Tindakan:
         return cls(data["nama_tindakan"], data["biaya"], data.get("keterangan", ""))
 
 
-# Daftar tindakan standar IGD (data simulasi)
+
 KATALOG_AWAL = [
     ("Pemeriksaan Dokter", 50000, "Pemeriksaan awal oleh dokter jaga"),
     ("Cek Tanda Vital", 25000, "Tensi, nadi, suhu, pernapasan"),
@@ -66,13 +49,11 @@ KATALOG_AWAL = [
 
 
 class LayananPemeriksaan:
-    """Mengelola pencatatan tindakan & perhitungan biaya pada sebuah Kunjungan."""
 
     def __init__(self):
         self.katalog = [Tindakan(n, b, k) for n, b, k in KATALOG_AWAL]
 
     def ambil_dari_katalog(self, indeks):
-        """Mengambil salinan Tindakan dari katalog berdasarkan nomor urut."""
         try:
             asli = self.katalog[int(indeks)]
         except (ValueError, IndexError, TypeError):
@@ -80,18 +61,15 @@ class LayananPemeriksaan:
         return Tindakan(asli.nama_tindakan, asli.biaya, asli.keterangan)
 
     def catat_tindakan(self, kunjungan, tindakan):
-        """Menambahkan tindakan ke kunjungan yang sedang diperiksa."""
         if kunjungan.status != "DIPERIKSA":
             raise ValueError("Tindakan hanya bisa dicatat saat pasien sedang diperiksa.")
         kunjungan.tambah_tindakan(tindakan)
         return tindakan
 
     def hitung_total_biaya(self, kunjungan):
-        """Menjumlahkan biaya semua tindakan pada kunjungan."""
         return sum(t.biaya for t in kunjungan.tindakan)
 
     def selesaikan_kunjungan(self, kunjungan, diagnosis):
-        """Menyelesaikan kunjungan dan mengembalikan total biaya."""
         if not kunjungan.tindakan:
             raise ValueError("Catat minimal 1 tindakan sebelum menyelesaikan kunjungan.")
         total = self.hitung_total_biaya(kunjungan)
