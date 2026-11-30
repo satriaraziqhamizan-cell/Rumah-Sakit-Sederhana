@@ -7,7 +7,7 @@ perbaikan ada di folder `perbaikan_bug_solid`.
 - **Tanggal temuan:** 29 November 2026 (audit kode menyeluruh setelah dosen meminta proses debugging didokumentasikan).
 - **Cara menemukan:** membaca kode, lalu menulis skrip yang sengaja memicu kesalahan. Tes lama (minggu 12-15) hanya
   menguji jalur yang berhasil, sehingga tidak menangkap bug-bug di bawah.
-- **Pelapor/verifikator:** audit dibantu Claude (AI); diverifikasi ulang oleh tim: `[isi nama anggota yang menjalankan skripnya]`.
+- **Pelapor/verifikator:** audit dibantu Claude (AI); diverifikasi ulang oleh tim: `Muhammad Arif Rahman`.
 - **Tanggal di dokumen ini adalah tanggal temuan yang sebenarnya.** Jangan diubah seolah ditemukan di minggu sebelumnya.
 
 ## Ringkasan
