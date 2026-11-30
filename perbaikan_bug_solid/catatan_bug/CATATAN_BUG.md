@@ -1,8 +1,8 @@
 # Catatan Bug dan Error - Sistem IGD Sederhana
 
-Dokumen ini mencatat bug yang ditemukan pada kode minggu 12-16 (yang sudah ada di GitHub),
-penyebabnya, perbaikannya, dan cara membuktikannya. **File lama di `minggu12`-`minggu16` tidak diubah**;
-perbaikan ada di folder `perbaikan_bug_solid`.
+Dokumen ini mencatat bug pada kode sebelum perbaikan, penyebabnya, perbaikannya, dan cara membuktikannya.
+Skrip membandingkan kode sebelum perbaikan di root repo (`SEBELUM`) dengan kode perbaikan di folder
+`perbaikan_bug_solid` (`SESUDAH`).
 
 - **Tanggal temuan:** 29 November 2026 (audit kode menyeluruh setelah dosen meminta proses debugging didokumentasikan).
 - **Cara menemukan:** membaca kode, lalu menulis skrip yang sengaja memicu kesalahan. Tes lama (minggu 12-15) hanya
@@ -23,8 +23,8 @@ perbaikan ada di folder `perbaikan_bug_solid`.
 | B-07 | Rendah | `anggota2` + `anggota4` | Kunjungan yatim dibuang diam-diam; ID kunjungan bisa kembar | - | Diperbaiki |
 | B-08 | Info | Flask | Uji XSS pada input HTML: **aman**, tidak ada bug | - | Tidak perlu perbaikan |
 
-Bukti: jalankan `python jalankan_semua_bug.py` di folder ini. Setiap bug dijalankan terhadap kode lama
-(`SEBELUM`, harus terlihat bug) dan kode baru (`SESUDAH`, harus teratasi).
+Bukti: jalankan `python jalankan_semua_bug.py` di folder ini. Setiap bug dijalankan terhadap kode sebelum
+perbaikan di root repo (`SEBELUM`, harus terlihat bug) dan kode perbaikan (`SESUDAH`, harus teratasi).
 
 ---
 

@@ -9,7 +9,6 @@ Python + Flask (tampilan) + JSON (penyimpanan data).
 | File / folder | Keterangan |
 |---|---|
 | `catatan_bug/` | **Dokumentasi bug**: `CATATAN_BUG.md`, skrip bukti `bug_01..08`, `jalankan_semua_bug.py`, template laporan bug |
-| `ANALISIS_SOLID.md` | Penilaian SOLID sebelum/sesudah + tabel keputusan desain |
 | `tes_perbaikan.py` | Tes perbaikan bug, OCP (kategori baru), DIP (penyimpanan memori), semua jalur gagal Flask |
 | `igd_full.py` | Versi lengkap 1 file (sudah memuat perbaikan) |
 | `anggota1_pasien.py` | Anggota 1 - Pasien, PasienAnak, PasienDewasa, ManajerPasien (+ registry kategori) |
@@ -33,7 +32,7 @@ python tes_minggu14.py
 python tes_minggu15.py
 python tes_perbaikan.py         # perbaikan bug + SOLID
 
-# bukti bug sebelum vs sesudah (butuh folder ../minggu16 berdampingan dengan folder ini)
+# bukti bug sebelum vs sesudah (kode SEBELUM di root repo)
 cd catatan_bug
 python jalankan_semua_bug.py
 ```
@@ -50,9 +49,6 @@ python jalankan_semua_bug.py
 | B-07 | Kunjungan yatim tidak dibuang diam-diam, ID kunjungan tidak kembar |
 | SOLID | Tampilan dipisah (SRP), registry kategori (OCP), abstraksi `Penyimpanan` + injeksi (DIP) |
 
-## Saran cara mengunggah ke GitHub (tanpa mengubah riwayat lama)
-Buat branch baru (mis. `perbaikan/bug-dan-solid`), tambahkan folder `perbaikan_bug_solid`, lalu buat commit **terpisah per
-topik** (mis. satu commit per bug) dan buka Pull Request. Gunakan tanggal commit asli; jangan backdate.
-Isi bagian `[isi nama ...]` di `catatan_bug/CATATAN_BUG.md` dengan nama anggota yang benar-benar memverifikasi.
+Skrip bukti membandingkan kode sebelum perbaikan di root repo dengan kode hasil perbaikan di folder ini.
 
 Catatan: prioritas & biaya hanyalah simulasi pembelajaran.

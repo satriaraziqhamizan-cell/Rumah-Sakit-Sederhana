@@ -3,7 +3,7 @@ import os, sys, tempfile
 from pathlib import Path
 
 # Folder kode yang diuji dipilih lewat PYTHONPATH oleh jalankan_semua_bug.py
-# (minggu16 = SEBELUM perbaikan, perbaikan_bug_solid = SESUDAH perbaikan).
+# (root repo = SEBELUM perbaikan, perbaikan_bug_solid = SESUDAH perbaikan).
 sys.path.insert(0, os.getcwd())
 
 

@@ -14,14 +14,14 @@ def jalan(skrip, folder_kode):
 
 ada_lama = os.path.isdir(sebelum)
 if not ada_lama:
-    print("Catatan: folder ../minggu16 tidak ditemukan, kolom SEBELUM dilewati.\n")
+    print("Catatan: folder kode SEBELUM di root repo tidak ditemukan, kolom SEBELUM dilewati.\n")
 gagal = 0
 for skrip in sorted(glob.glob(os.path.join(ini, "bug_*.py"))):
     print("=" * 78)
     print(os.path.basename(skrip))
     if ada_lama:
         kode, teks = jalan(skrip, sebelum)
-        print("  SEBELUM (minggu16):", teks)
+        print("  SEBELUM (root repo):", teks)
     kode, teks = jalan(skrip, sesudah)
     print("  SESUDAH (perbaikan):", teks)
     gagal += kode
