@@ -6,20 +6,21 @@ Python + Flask (tampilan) + JSON (penyimpanan data).
 ## Isi folder
 | File | Keterangan |
 |---|---|
+| `data_pasien.py` | Data, registrasi, pencarian, dan pengelolaan pasien |
+| `kunjungan_antrean.py` | Kunjungan IGD dan pengelolaan antrean |
+| `tindakan_pemeriksaan.py` | Tindakan pemeriksaan dan perhitungan biaya |
+| `aplikasi_igd.py` | Integrasi sistem, penyimpanan JSON, dan tampilan Flask |
 | `main_cli.py` | Menu teks tanpa Flask |
-| `demo_*.py`, `tes_*.py` | Skrip uji tiap tahap |
-| `anggota1_pasien.py` | Anggota 1 - Pasien, PasienAnak, PasienDewasa, ManajerPasien |
-| `anggota2_kunjungan_antrean.py` | Anggota 2 - Kunjungan, Antrean |
-| `anggota3_tindakan_biaya.py` | Anggota 3 - Tindakan, LayananPemeriksaan |
-| `anggota4_sistem.py` | Anggota 4 - RumahSakit, PenyimpananJSON, Flask, integrasi |
+| `tes_minggu14.py`, `tes_minggu15.py` | Skrip uji aplikasi |
+| `demo_minggu12.py`, `demo_minggu13.py` | Skrip demo tiap tahap |
 
 ## Cara menjalankan
 ```bash
 pip install -r requirements.txt
-
-# Versi dibagi per modul
-python anggota4_sistem.py   # buka http://127.0.0.1:5000
+python aplikasi_igd.py
 ```
+
+Buka http://127.0.0.1:5000 di browser.
 
 ## Konsep OOP
 | Konsep | Lokasi |

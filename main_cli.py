@@ -1,5 +1,5 @@
-from anggota4_sistem import RumahSakit
-from anggota2_kunjungan_antrean import PRIORITAS
+from aplikasi_igd import RumahSakit
+from kunjungan_antrean import PRIORITAS
 
 rs = RumahSakit("data_igd.json")
 

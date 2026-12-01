@@ -1,5 +1,5 @@
 import os, tempfile
-from anggota4_sistem import RumahSakit
+from aplikasi_igd import RumahSakit
 
 berkas = os.path.join(tempfile.mkdtemp(), "uji.json")
 rs = RumahSakit(berkas)

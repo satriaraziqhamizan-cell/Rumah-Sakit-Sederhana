@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from anggota3_tindakan_biaya import Tindakan
+from tindakan_pemeriksaan import Tindakan
 
 PRIORITAS = {
     1: "Merah (Gawat Darurat)",

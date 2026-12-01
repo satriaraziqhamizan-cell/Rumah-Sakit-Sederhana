@@ -1,6 +1,6 @@
-from anggota1_pasien import ManajerPasien
-from anggota2_kunjungan_antrean import Antrean, Kunjungan
-from anggota3_tindakan_biaya import LayananPemeriksaan
+from data_pasien import ManajerPasien
+from kunjungan_antrean import Antrean, Kunjungan
+from tindakan_pemeriksaan import LayananPemeriksaan
 
 pasien = ManajerPasien()
 a = pasien.registrasi("Andi", 25, "L")

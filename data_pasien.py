@@ -1,5 +1,3 @@
-
-
 class Pasien:
 
     JENIS_VALID = ("L", "P")

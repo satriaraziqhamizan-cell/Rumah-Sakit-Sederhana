@@ -1,5 +1,5 @@
 import os, tempfile
-from anggota4_sistem import buat_app
+from aplikasi_igd import buat_app
 
 app = buat_app(os.path.join(tempfile.mkdtemp(), "uji.json"))
 c = app.test_client()

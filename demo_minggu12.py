@@ -1,4 +1,4 @@
-from anggota1_pasien import ManajerPasien, PasienAnak, PasienDewasa
+from data_pasien import ManajerPasien, PasienAnak, PasienDewasa
 
 m = ManajerPasien()
 andi = m.registrasi("andi", 25, "L")
