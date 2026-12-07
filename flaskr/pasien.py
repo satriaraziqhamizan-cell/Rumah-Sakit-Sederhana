@@ -1,29 +1,9 @@
-"""
-PASIEN - kelas OOP untuk data pasien (tidak tahu soal Flask atau database).
-
-OOP:
-  Class & Object : Pasien dibuat menjadi objek
-  Encapsulation  : atribut private (__nama, __umur, __jenis_kelamin) lewat
-                   property + validasi di setter
-  Inheritance    : PasienAnak & PasienDewasa mewarisi Pasien
-  Polymorphism   : tampilkan_kategori() isinya beda di tiap turunan
-
-SOLID di file ini:
-  S : Pasien hanya mengurus data & aturan pasien
-  O : kategori baru cukup subclass + daftarkan_kategori()
-  L : PasienAnak / PasienDewasa bisa dipakai di mana pun Pasien dipakai
-"""
-
-
 class Pasien:
-    """Class dasar: identitas pasien."""
-
     JENIS_VALID = ("L", "P")
     URUTAN = 0
 
     @classmethod
     def berlaku_untuk(cls, umur):
-        """Apakah kategori ini cocok untuk umur tertentu? Class dasar cocok untuk semua."""
         return True
 
     def __init__(self, nama, umur, jenis_kelamin, id=None):
@@ -36,7 +16,6 @@ class Pasien:
         self.umur = umur
         self.jenis_kelamin = jenis_kelamin
 
-
     @property
     def nama(self):
         return self.__nama
@@ -46,6 +25,8 @@ class Pasien:
         nilai = str(nilai).strip()
         if len(nilai) < 2:
             raise ValueError("Nama pasien minimal 2 karakter.")
+        if len(nilai) > 100:
+            raise ValueError("Nama pasien maksimal 100 karakter.")
         self.__nama = nilai.title()
 
     @property
@@ -60,7 +41,6 @@ class Pasien:
             raise ValueError("Umur harus berupa angka.")
         if not 0 <= nilai <= 120:
             raise ValueError("Umur harus antara 0 - 120 tahun.")
-
 
         if not self.berlaku_untuk(nilai):
             raise ValueError(
@@ -78,20 +58,16 @@ class Pasien:
             raise ValueError("Jenis kelamin harus 'L' atau 'P'.")
         self.__jenis_kelamin = nilai
 
-
     def tampilkan_kategori(self):
-        """Di-override oleh turunan (Polymorphism)."""
         return "Pasien Umum"
 
     def sama_dengan(self, lain):
-        """Dianggap pasien yang sama bila nama + umur + jenis kelamin sama."""
         return (self.nama.lower() == lain.nama.lower()
                 and self.umur == lain.umur
                 and self.jenis_kelamin == lain.jenis_kelamin)
 
 
 class PasienAnak(Pasien):
-    """Inheritance: pasien di bawah 18 tahun."""
     URUTAN = 1
 
     @classmethod
@@ -103,7 +79,6 @@ class PasienAnak(Pasien):
 
 
 class PasienDewasa(Pasien):
-    """Inheritance: pasien 18 tahun ke atas."""
     URUTAN = 1
 
     @classmethod
@@ -112,9 +87,6 @@ class PasienDewasa(Pasien):
 
     def tampilkan_kategori(self):
         return "Pasien Dewasa"
-
-
-
 
 
 KATEGORI_PASIEN = []
@@ -133,7 +105,6 @@ daftarkan_kategori(PasienDewasa)
 
 
 def buat_pasien(nama, umur, jenis_kelamin, id=None):
-    """Pabrik objek: memilih class yang paling spesifik untuk umur tersebut."""
     try:
         angka = int(umur)
     except (TypeError, ValueError):

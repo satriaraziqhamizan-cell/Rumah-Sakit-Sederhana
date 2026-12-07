@@ -1,13 +1,3 @@
-"""
-KUNJUNGAN - kelas OOP untuk satu kunjungan IGD.
-
-OOP:
-  Relasi antarobjek : Kunjungan MEMILIKI satu objek Pasien
-  Encapsulation     : status private, hanya berubah lewat panggil() / selesaikan()
-
-SOLID di file ini:
-  S : Kunjungan hanya mengurus data & alur status kunjungannya sendiri
-"""
 from datetime import datetime
 
 PRIORITAS = {
@@ -18,7 +8,7 @@ PRIORITAS = {
 
 
 class Kunjungan:
-    """Satu kunjungan IGD. MEMILIKI satu objek Pasien (relasi antarobjek)."""
+   
 
     MENUNGGU = "MENUNGGU"
     DIPERIKSA = "DIPERIKSA"
