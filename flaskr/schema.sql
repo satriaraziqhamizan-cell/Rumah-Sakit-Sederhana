@@ -25,3 +25,6 @@ CREATE TABLE kunjungan (
   diagnosis TEXT NOT NULL DEFAULT '',
   waktu_daftar TEXT NOT NULL
 );
+
+CREATE INDEX idx_kunjungan_status ON kunjungan (status);
+CREATE INDEX idx_kunjungan_pasien ON kunjungan (pasien_id);
