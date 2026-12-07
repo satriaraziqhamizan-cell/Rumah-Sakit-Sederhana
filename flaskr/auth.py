@@ -22,6 +22,9 @@ def register():
             error = "Username wajib diisi."
         elif not password:
             error = "Password wajib diisi."
+        elif len(password) < 6:
+            error = "Password minimal 6 karakter."
+
 
         if error is None:
             try:
