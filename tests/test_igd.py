@@ -6,15 +6,15 @@ from flaskr.db import get_db
 
 def test_index(client, auth):
     response = client.get("/")
-    assert response.headers["Location"] == "/auth/login"   # belum login
+    assert response.headers["Location"] == "/auth/login"
 
     auth.login()
     html = client.get("/").data.decode()
     assert "Antrean IGD" in html
     assert "Nyeri dada" in html
-    # Sari (kuning) harus tampil sebelum Andi (hijau): urut prioritas
+
     assert html.index("Demam tinggi") < html.index("Nyeri dada")
-    # Polymorphism terlihat di tampilan
+
     assert "Pasien Anak" in html and "Pasien Dewasa" in html
 
 
@@ -55,7 +55,7 @@ def test_update(client, auth, app):
                                    "keluhan": "Sesak", "prioritas": "1"})
     html = client.get("/").data.decode()
     assert "Sesak" in html
-    assert "Pasien Anak" in html          # umur 12 -> kategori ikut berubah
+    assert "Pasien Anak" in html
 
 
 def test_update_404(client, auth):
@@ -65,7 +65,7 @@ def test_update_404(client, auth):
 
 def test_alur_panggil_selesai(client, auth):
     auth.login()
-    client.post("/panggil")                          # yang dipanggil: Sari (prioritas 2)
+    client.post("/panggil")
     html = client.get("/").data.decode()
     assert "Sedang Diperiksa" in html
     client.post("/2/selesai", data={"diagnosis": "Demam berdarah"})

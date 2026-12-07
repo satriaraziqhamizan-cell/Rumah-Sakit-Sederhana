@@ -14,7 +14,7 @@ from .kunjungan import Kunjungan
 from .pasien import buat_pasien
 
 
-# ---------------- Kontrak (abstraksi) ----------------
+
 class PembacaKunjungan(ABC):
     @abstractmethod
     def semua(self):
@@ -35,7 +35,7 @@ class PenulisKunjungan(ABC):
         """Menyimpan perubahan kunjungan (beserta pasiennya)."""
 
 
-# ---------------- Implementasi 1: SQLite ----------------
+
 class SqliteKunjunganRepository(PembacaKunjungan, PenulisKunjungan):
     _SELECT = """
         SELECT k.id, k.keluhan, k.prioritas, k.nomor_antrean, k.status,
@@ -90,7 +90,7 @@ class SqliteKunjunganRepository(PembacaKunjungan, PenulisKunjungan):
         self.db.commit()
 
 
-# ---------------- Implementasi 2: Memori (bukti DIP, dipakai di tes) ----------------
+
 class MemoriKunjunganRepository(PembacaKunjungan, PenulisKunjungan):
     """Tanpa database. AntreanService tetap jalan tanpa diubah sama sekali."""
 
