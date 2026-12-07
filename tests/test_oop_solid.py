@@ -121,3 +121,7 @@ def test_service_ringkasan():
     s.daftar_igd("Sari", 8, "P", "Sesak napas", 1)
     s.panggil_berikutnya()
     assert s.ringkasan() == {"menunggu": 1, "diperiksa": 1, "selesai": 0}
+
+def test_nama_terlalu_panjang_ditolak():
+    with pytest.raises(ValueError):
+        Pasien("A" * 101, 30, "L")
