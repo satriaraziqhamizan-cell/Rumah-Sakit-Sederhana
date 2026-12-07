@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block header %}<h1>{% block title %}Daftar Pasien IGD{% endblock %}</h1>{% endblock %}
+
+{% block content %}
+<form method="post">
+  <label for="nama">Nama</label>
+  <input name="nama" id="nama" value="{{ request.form['nama'] }}" required>
+  <label for="umur">Umur</label>
+  <input name="umur" id="umur" type="number" min="0" max="120" value="{{ request.form['umur'] }}" required>
+  <label for="jenis_kelamin">Jenis kelamin</label>
+  <select name="jenis_kelamin" id="jenis_kelamin">
+    <option value="L" {{ 'selected' if request.form['jenis_kelamin'] == 'L' }}>Laki-laki</option>
+    <option value="P" {{ 'selected' if request.form['jenis_kelamin'] == 'P' }}>Perempuan</option>
+  </select>
+  <label for="keluhan">Keluhan</label>
+  <textarea name="keluhan" id="keluhan" required>{{ request.form['keluhan'] }}</textarea>
+  <label for="prioritas">Prioritas</label>
+  <select name="prioritas" id="prioritas">
+    {% for kode, label in prioritas.items() %}
+    <option value="{{ kode }}" {{ 'selected' if request.form['prioritas'] == kode|string }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <input type="submit" value="Simpan">
+</form>
+{% endblock %}
