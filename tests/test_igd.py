@@ -84,3 +84,9 @@ def test_selesai_tanpa_dipanggil(client, auth):
     auth.login()
     response = client.post("/1/selesai", data={"diagnosis": "x"}, follow_redirects=True)
     assert b"harus berstatus DIPERIKSA" in response.data
+
+def test_index_ringkasan(client, auth):
+    auth.login()
+    html = client.get("/").data.decode()
+    assert "Menunggu: 2" in html
+    assert "Selesai: 0" in html

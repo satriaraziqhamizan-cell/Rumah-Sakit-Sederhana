@@ -28,3 +28,4 @@ td form input { margin: 0; }
 .ringkasan { display: flex; gap: 12px; margin: 1em 0; }
 .kartu { flex: 1; padding: 10px 14px; background: #fafafa; border: 1px solid #ddd; border-left:
  4px solid #b71c1c; font-weight: bold; }
+nav .user { font-weight: bold; }
