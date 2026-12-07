@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block header %}<h1>{% block title %}Ubah Kunjungan {{ k.nomor_antrean }}{% endblock %}</h1>{% endblock %}
+
+{% block content %}
+<form method="post">
+  <label for="nama">Nama</label>
+  <input name="nama" id="nama" value="{{ request.form['nama'] or k.pasien.nama }}" required>
+  <label for="umur">Umur</label>
+  <input name="umur" id="umur" type="number" min="0" max="120" value="{{ request.form['umur'] or k.pasien.umur }}" required>
+  {% set jk = request.form['jenis_kelamin'] or k.pasien.jenis_kelamin %}
+  <label for="jenis_kelamin">Jenis kelamin</label>
+  <select name="jenis_kelamin" id="jenis_kelamin">
+    <option value="L" {{ 'selected' if jk == 'L' }}>Laki-laki</option>
+    <option value="P" {{ 'selected' if jk == 'P' }}>Perempuan</option>
+  </select>
+  <label for="keluhan">Keluhan</label>
+  <textarea name="keluhan" id="keluhan" required>{{ request.form['keluhan'] or k.keluhan }}</textarea>
+  {% set pr = (request.form['prioritas'] or k.prioritas)|int %}
+  <label for="prioritas">Prioritas</label>
+  <select name="prioritas" id="prioritas">
+    {% for kode, label in prioritas.items() %}
+    <option value="{{ kode }}" {{ 'selected' if pr == kode }}>{{ label }}</option>
+    {% endfor %}
+  </select>
+  <input type="submit" value="Simpan">
+</form>
+<a class="action" href="{{ url_for('igd.index') }}">Kembali</a>
+{% endblock %}

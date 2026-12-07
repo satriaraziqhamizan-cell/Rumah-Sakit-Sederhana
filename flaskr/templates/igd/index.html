@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block header %}
+  <h1>{% block title %}Antrean IGD{% endblock %}</h1>
+  {% if g.user %}<a class="action" href="{{ url_for('igd.create') }}">Daftar Pasien</a>{% endif %}
+{% endblock %}
+
+{% block content %}
+<h2>Menunggu</h2>
+<form method="post" action="{{ url_for('igd.panggil') }}">
+  <input type="submit" value="Panggil berikutnya">
+</form>
+<table>
+  <tr><th>No</th><th>Pasien</th><th>Kategori</th><th>Keluhan</th><th>Prioritas</th><th></th></tr>
+  {% for k in antrean %}
+  <tr>
+    <td>{{ k.nomor_antrean }}</td>
+    <td>{{ k.pasien.nama }} ({{ k.pasien.umur }} th)</td>
+    <td>{{ k.pasien.tampilkan_kategori() }}</td>
+    <td>{{ k.keluhan }}</td>
+    <td class="p{{ k.prioritas }}">{{ k.label_prioritas }}</td>
+    <td><a class="action" href="{{ url_for('igd.update', id=k.id) }}">Ubah</a></td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Antrean kosong.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Sedang Diperiksa</h2>
+<table>
+  {% for k in diperiksa %}
+  <tr>
+    <td>{{ k.pasien.nama }} - {{ k.keluhan }}</td>
+    <td>
+      <form method="post" action="{{ url_for('igd.selesai', id=k.id) }}">
+        <input name="diagnosis" placeholder="Diagnosis">
+        <input type="submit" value="Selesai">
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td>Belum ada.</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Riwayat</h2>
+<table>
+  <tr><th>Pasien</th><th>Keluhan</th><th>Diagnosis</th><th>Waktu daftar</th></tr>
+  {% for k in riwayat %}
+  <tr><td>{{ k.pasien.nama }}</td><td>{{ k.keluhan }}</td><td>{{ k.diagnosis }}</td><td>{{ k.waktu_daftar }}</td></tr>
+  {% else %}
+  <tr><td colspan="4">Belum ada.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
