@@ -13,10 +13,10 @@ from .pasien import buat_pasien
 
 class AntreanService:
     def __init__(self, pembaca, penulis):
-        self.pembaca = pembaca      # PembacaKunjungan
-        self.penulis = penulis      # PenulisKunjungan
+        self.pembaca = pembaca
+        self.penulis = penulis
 
-    # ---------- baca ----------
+
     def ambil(self, id_kunjungan):
         k = self.pembaca.ambil(id_kunjungan)
         if k is None:
@@ -34,7 +34,7 @@ class AntreanService:
     def riwayat(self):
         return [k for k in self.pembaca.semua() if k.status == Kunjungan.SELESAI]
 
-    # ---------- tulis ----------
+
     def daftar_igd(self, nama, umur, jenis_kelamin, keluhan, prioritas):
         pasien = buat_pasien(nama, umur, jenis_kelamin)
         semua = self.pembaca.semua()
@@ -42,7 +42,7 @@ class AntreanService:
             if k.pasien.sama_dengan(pasien):
                 if k.status != Kunjungan.SELESAI:
                     raise ValueError("Pasien ini masih punya kunjungan aktif.")
-                pasien = k.pasien           # pasien lama datang lagi: pakai data yang sama
+                pasien = k.pasien
         nomor = max((k.nomor_antrean for k in semua), default=0) + 1
         kunjungan = Kunjungan(pasien, keluhan, prioritas, nomor_antrean=nomor)
         self.penulis.tambah(kunjungan)
@@ -52,7 +52,7 @@ class AntreanService:
         k = self.ambil(id_kunjungan)
         if k.status != Kunjungan.MENUNGGU:
             raise ValueError("Kunjungan hanya bisa diubah saat masih MENUNGGU.")
-        # objek dibuat ulang lewat pabrik agar kategori (Anak/Dewasa) ikut menyesuaikan umur
+
         baru = buat_pasien(nama, umur, jenis_kelamin, id=k.pasien.id)
         for lain in self.pembaca.semua():
             if lain.pasien.id != baru.id and lain.pasien.sama_dengan(baru):
@@ -76,3 +76,12 @@ class AntreanService:
         k.selesaikan(diagnosis)
         self.penulis.perbarui(k)
         return k
+
+    def ringkasan(self):
+        """Jumlah kunjungan per status (untuk kartu ringkasan di halaman utama)."""
+        semua = self.pembaca.semua()
+        return {
+            "menunggu": sum(1 for k in semua if k.status == Kunjungan.MENUNGGU),
+            "diperiksa": sum(1 for k in semua if k.status == Kunjungan.DIPERIKSA),
+            "selesai": sum(1 for k in semua if k.status == Kunjungan.SELESAI)
+        }

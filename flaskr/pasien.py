@@ -19,7 +19,7 @@ class Pasien:
     """Class dasar: identitas pasien."""
 
     JENIS_VALID = ("L", "P")
-    URUTAN = 0  # makin besar = makin spesifik (dipakai buat_pasien)
+    URUTAN = 0
 
     @classmethod
     def berlaku_untuk(cls, umur):
@@ -31,12 +31,12 @@ class Pasien:
         self.__nama = ""
         self.__umur = 0
         self.__jenis_kelamin = "L"
-        # lewat setter supaya langsung tervalidasi
+
         self.nama = nama
         self.umur = umur
         self.jenis_kelamin = jenis_kelamin
 
-    # ---------- Encapsulation: property (getter + setter) ----------
+
     @property
     def nama(self):
         return self.__nama
@@ -60,8 +60,8 @@ class Pasien:
             raise ValueError("Umur harus berupa angka.")
         if not 0 <= nilai <= 120:
             raise ValueError("Umur harus antara 0 - 120 tahun.")
-        # [LSP] subclass wajib menjaga janji kategorinya.
-        # Tanpa baris ini PasienAnak bisa berumur 40 -> subclass merusak janji induknya.
+
+
         if not self.berlaku_untuk(nilai):
             raise ValueError(
                 f"Umur {nilai} tidak sesuai kategori '{self.tampilkan_kategori()}'.")
@@ -78,7 +78,7 @@ class Pasien:
             raise ValueError("Jenis kelamin harus 'L' atau 'P'.")
         self.__jenis_kelamin = nilai
 
-    # ---------- Method ----------
+
     def tampilkan_kategori(self):
         """Di-override oleh turunan (Polymorphism)."""
         return "Pasien Umum"
@@ -98,7 +98,7 @@ class PasienAnak(Pasien):
     def berlaku_untuk(cls, umur):
         return umur < 18
 
-    def tampilkan_kategori(self):  # Polymorphism
+    def tampilkan_kategori(self):
         return "Pasien Anak (perlu pendamping wali)"
 
 
@@ -110,13 +110,13 @@ class PasienDewasa(Pasien):
     def berlaku_untuk(cls, umur):
         return umur >= 18
 
-    def tampilkan_kategori(self):  # Polymorphism
+    def tampilkan_kategori(self):
         return "Pasien Dewasa"
 
 
-# ---------- [OCP] Terbuka untuk ditambah, tertutup untuk diubah ----------
-# Kategori baru (mis. PasienLansia) cukup subclass + daftarkan_kategori().
-# buat_pasien() TIDAK perlu diedit.
+
+
+
 KATEGORI_PASIEN = []
 
 

@@ -36,11 +36,11 @@ class Kunjungan:
         self.waktu_daftar = waktu_daftar or datetime.now().strftime("%Y-%m-%d %H:%M")
         self.__keluhan = ""
         self.__prioritas = 3
-        self.__status = status          # private: hanya berubah lewat panggil()/selesaikan()
+        self.__status = status
         self.keluhan = keluhan
         self.prioritas = prioritas
 
-    # ---------- Encapsulation ----------
+
     @property
     def status(self):
         return self.__status
@@ -74,7 +74,7 @@ class Kunjungan:
     def label_prioritas(self):
         return PRIORITAS[self.__prioritas]
 
-    # ---------- Perubahan status (aturan alur ada di sini) ----------
+
     def ubah(self, keluhan, prioritas):
         if self.__status != Kunjungan.MENUNGGU:
             raise ValueError("Kunjungan hanya bisa diubah saat masih MENUNGGU.")
