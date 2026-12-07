@@ -34,7 +34,9 @@ def get_kunjungan_atau_404(id):
 def index():
     s = layanan()
     return render_template("igd/index.html", antrean=s.antrean(),
-                           diperiksa=s.sedang_diperiksa(), riwayat=s.riwayat())
+        diperiksa=s.sedang_diperiksa(), riwayat=s.riwayat(),
+        ringkasan=s.ringkasan())
+
 
 
 @bp.route("/create", methods=("GET", "POST"))
