@@ -6,6 +6,13 @@
 {% endblock %}
 
 {% block content %}
+{% if ringkasan %}
+<div class="ringkasan">
+  <span class="kartu">Menunggu: {{ ringkasan.menunggu }}</span>
+  <span class="kartu">Diperiksa: {{ ringkasan.diperiksa }}</span>
+  <span class="kartu">Selesai: {{ ringkasan.selesai }}</span>
+</div>
+{% endif %}
 <h2>Menunggu</h2>
 <form method="post" action="{{ url_for('igd.panggil') }}">
   <input type="submit" value="Panggil berikutnya">
